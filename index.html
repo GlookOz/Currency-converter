@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Конвертер валют</title>
+  <meta name="description" content="Конвертер валют с курсами в реальном времени">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Конвертер">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Конвертер валют</h1>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Настройки" title="Настройки">&#9881;&#xFE0E;</button>
+    </header>
+
+    <div id="status" class="status">Загрузка курсов…</div>
+    <button id="retryBtn" class="btn" type="button" hidden>Повторить</button>
+
+    <section id="blocks" hidden></section>
+
+    <footer id="footer" hidden>
+      <div class="bottom">
+        <button id="refreshBtn" class="btn" type="button">Обновить курсы</button>
+        <span id="updated" class="updated"></span>
+      </div>
+      <div class="attr"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></div>
+    </footer>
+  </main>
+
+  <dialog id="picker">
+    <div class="sheet picker-sheet">
+      <h2>Выберите валюту</h2>
+      <input id="pickerSearch" type="search" placeholder="Поиск по коду или названию" autocomplete="off" spellcheck="false">
+      <ul id="pickerList"></ul>
+      <button id="pickerCancel" class="btn" type="button">Отмена</button>
+    </div>
+  </dialog>
+
+  <dialog id="settings">
+    <div class="sheet">
+      <h2>Настройки</h2>
+      <div class="setting">
+        <div>
+          <div>Количество полей</div>
+          <div class="hint">от 3 до 10</div>
+        </div>
+        <div class="stepper">
+          <button id="visibleMinus" class="btn round" type="button" aria-label="Меньше">−</button>
+          <span id="visibleValue" class="stepper-value">10</span>
+          <button id="visiblePlus" class="btn round" type="button" aria-label="Больше">+</button>
+        </div>
+      </div>
+      <button id="settingsDone" class="btn primary" type="button">Готово</button>
+    </div>
+  </dialog>
+
+  <dialog id="message">
+    <div class="sheet">
+      <p id="messageText" class="message-text"></p>
+      <button id="messageOk" class="btn primary" type="button">OK</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
