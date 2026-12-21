@@ -14,7 +14,7 @@
 ## Установка
 
 Откройте адрес приложения в браузере:
-**https://github.com/GlookOz/Currency-converter**
+**[Ссылка](https://glookoz.github.io/Currency-converter/)**
 
 **Android (Chrome).** Нажмите меню с тремя точками, затем «Установить приложение» или «Добавить на главный экран».
 
